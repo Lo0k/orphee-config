@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!--
+  Orphée Config
+  Copyright (c) 2026 Lo0k
+  SPDX-License-Identifier: AGPL-3.0-only
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Orphée Config</title>
+</head>
+<body>
+<div class="wrap">
+  <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()" title="Toggle dark mode">🌙</button>
+  <div class="hero"><div style="font-size:28px">🐑</div><h1>Orphée Config</h1><div class="sub">Alarm clock configuration tool</div></div>
+  <div style="text-align:center;margin:8px 0 12px"><span class="pill off" id="pill"><span class="d"></span><span id="pillTx">Disconnected</span></span></div>
+  <div class="card"><button class="btn primary" id="btnC">Connect to Orphée</button></div>
+  <div class="hidden" id="cfg">
+    <!-- Name -->
+    <div class="card"><div class="card-t"><span class="ic">👶</span> Child's name</div><input type="text" id="childName" placeholder="Enter name..." maxlength="20"></div>
+    <!-- Mascot -->
+    <div class="card"><div class="card-t"><span class="ic">🐻</span> Mascot</div><div class="mascot-grid" id="mascotGrid"></div></div>
+    <!-- Schedule -->
+    <div class="card">
+      <div class="card-t"><span class="ic">📅</span> Weekly schedule</div>
+      <div class="clone-bar" id="cloneBar"></div>
+      <div class="sch-header"><span></span><span style="flex:1">🌅 Wake</span><span style="flex:1">🌙 Sleep</span><span style="width:28px"></span></div>
+      <div id="scheduleRows"></div>
+    </div>
+    <!-- Nightlight -->
+    <div class="card">
+      <div class="card-t"><span class="ic">💡</span> Nightlight</div>
+      <div class="toggle-row"><span>Enable nightlight</span><div class="toggle" id="lightToggle"></div></div>
+      <div class="hidden" id="lightOpts">
+        <label class="mt6">Light after mascot sleeps</label>
+        <select id="afterSleepDur"><option value="0">Off</option><option value="25">15 min</option><option value="50">30 min</option><option value="75">60 min</option><option value="100">120 min</option></select>
+        <label class="mt6">Light before mascot wakes</label>
+        <select id="beforeWakeDur"><option value="0">Off</option><option value="25">15 min</option><option value="50">30 min</option><option value="75">60 min</option><option value="100">120 min</option></select>
+        <label class="mt6">Light after mascot wakes</label>
+        <select id="afterWakeDur"><option value="0">Off</option><option value="25">15 min</option><option value="50">30 min</option><option value="75">60 min</option><option value="100">120 min</option></select>
+        <div class="hidden" id="lightColorOpts">
+          <label class="mt6">Color</label><div class="color-row mb6" id="colorRow"></div>
+          <label>Intensity</label>
+          <select id="lightIntensity"><option value="100">100%</option><option value="75">75%</option><option value="50">50%</option><option value="25">25%</option></select>
+        </div>
+      </div>
+    </div>
+    <!-- Nap -->
+    <div class="card">
+      <div class="card-t"><span class="ic">😴</span> Nap mode</div>
+      <div class="toggle-row"><span>Enable nap</span><div class="toggle" id="napToggle"></div></div>
+      <div class="hidden" id="napOpts">
+        <div class="row mt6"><div><label>Start</label><input type="time" id="napStart" value="13:30"></div><div><label>End</label><input type="time" id="napEnd" value="15:00"></div></div>
+        <div class="toggle-row mt6"><span>Nap nightlight</span><div class="toggle" id="napLightToggle"></div></div>
+        <div class="hidden" id="napLightOpts"><label>Color</label><div class="color-row mb6" id="napColorRow"></div><label>Intensity</label><select id="napIntensity"><option value="100">100%</option><option value="75">75%</option><option value="50">50%</option><option value="25">25%</option></select></div>
+      </div>
+    </div>
+    <!-- Birthdays -->
+    <div class="card"><div class="card-t"><span class="ic">🎂</span> Birthdays <span style="font-weight:400;text-transform:none;letter-spacing:0">(up to 10)</span></div><div id="bdayList"></div><button class="btn-sm" id="bdayAdd" style="width:100%;margin-top:8px;text-align:center">+ Add birthday</button></div>
+    <!-- Clock -->
+    <div class="card">
+      <div class="card-t"><span class="ic">🕐</span> Clock</div>
+      <label class="cb-row"><input type="checkbox" id="syncClockCb"><span>Synchronize clock to current phone time</span></label>
+      <p style="font-size:11px;color:var(--t3);margin-top:4px">When checked, Orphée's internal clock will be set to your phone's current date and time.</p>
+    </div>
+    <!-- Send -->
+    <div class="card" style="background:var(--send-bg);border-color:var(--send-bd)">
+      <div class="card-t"><span class="ic">🚀</span> Send to Orphée</div>
+      <div class="summary" id="summaryBox"></div>
+      <button class="btn grn" id="btnSend">Send all settings</button>
+    </div>
+  </div>
+  <div class="footer hidden" id="footerArea"><button onclick="clearStorage()">Clear saved settings</button></div>
+</div>
+<div class="toast" id="toast"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

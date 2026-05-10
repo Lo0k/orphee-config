@@ -1,0 +1,30 @@
+Orphée Config
+Copyright (c) 2026 Lo0k
+
+SPDX-License-Identifier: AGPL-3.0-only
+
+This program is licensed under the GNU Affero General Public License
+version 3. See https://www.gnu.org/licenses/agpl-3.0.html for the
+full license text.
+
+NOTICE — Third-party materials and project context
+
+The file archives/Orphée_2_3_APKPure.xapk is the original Android
+app by Zcube SAS (SIREN 907 840 730, RCS Montpellier), included
+solely as a protocol reference. This file is not covered by the
+AGPL license above and remains the intellectual property of its
+original author.
+
+This project exists because the original Orphée companion app was
+removed from the Google Play Store, leaving owners of the alarm
+clock with no supported way to configure their device. It was
+developed independently to restore that functionality for existing
+owners and is not affiliated with or endorsed by Zcube SAS.
+
+The BLE protocol used to communicate with the clock was
+reconstructed from the archived companion app for interoperability
+purposes only — limited to the technical information strictly
+necessary to talk to the device (service UUID, characteristic
+UUIDs, byte formats). No application logic, user interface, or
+creative content from the original app was reproduced in this
+project's source code.

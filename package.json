@@ -1,0 +1,21 @@
+{
+  "name": "orphee-config",
+  "version": "1.2.0",
+  "description": "Web Bluetooth configuration tool for the Orphée educational alarm clock",
+  "license": "AGPL-3.0-only",
+  "author": "Lo0k",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "postbuild": "./scripts/apply-license-headers.sh",
+    "preview": "vite preview",
+    "clean": "rm -rf .vite",
+    "purge": "rm -rf node_modules .vite dist package-lock.json && ./scripts/pin-vite-version.sh --reset"
+  },
+  "devDependencies": {
+    "vite": "latest",
+    "vite-plugin-singlefile": "latest"
+  }
+}
